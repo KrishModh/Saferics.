@@ -208,6 +208,6 @@ CLOUD & SERVICES     →  Cloudinary (dev) → DigitalOcean Spaces (prod) · Raz
 
 **SAFERICS** — B2B SaaS Enterprise Communication Platform · 2026
 
-*Krish Modh · Aakansha Patidar · Suamil Tarkas · Nakshatr*
+*Krish Modh · Aakansha Patidar*
 
 </div>
