@@ -148,7 +148,53 @@ Add Funds (Razorpay) → Activate Plan → 10 Seats Included → Daily Usage Tra
 
 ---
 
-## 🏗️ System Architecture & Tech Stack
+## 🏗️ System Architecture
+
+Saferics isn't one monolith — it's **4 decoupled services** working together, so calling never slows down chat and billing never touches your media pipeline.
+
+```mermaid
+flowchart TD
+    subgraph Frontends["🖥️ Frontend"]
+        UsersFE["users-frontend (Next.js :3000)<br/>Chat · Calls · Voice Channels · Admin"]
+        SuperAdminFE["super-admin (Next.js :3002)<br/>Platform Control Center"]
+    end
+
+    subgraph Backends["⚙️ Backend Services"]
+        MainAPI["backend (Express :5000)<br/>Auth · Tenants · Chat · Billing · Cron · Socket.IO"]
+        MeetingAPI["meeting (Express :5001)<br/>WebRTC Signaling · Call History · Voice Channels"]
+        LiveKit["LiveKit SFU (:7880)<br/>Group Media & Voice Routing"]
+    end
+
+    subgraph External["☁️ Data & External Services"]
+        PG[(PostgreSQL)]
+        Cloudinary[(Cloudinary)]
+        Razorpay[(Razorpay)]
+        Resend[(Resend Email)]
+    end
+
+    UsersFE -->|REST + WebSockets| MainAPI
+    UsersFE -->|REST + WebSockets| MeetingAPI
+    UsersFE <-->|WebRTC Media| LiveKit
+    SuperAdminFE -->|REST| MainAPI
+
+    MainAPI --> PG
+    MeetingAPI --> PG
+    MeetingAPI -->|Room & Token API| LiveKit
+
+    MainAPI -->|Signed Uploads| Cloudinary
+    MainAPI -->|Orders & HMAC Verify| Razorpay
+    MainAPI -->|OTP & Billing Emails| Resend
+```
+
+| Service | What it does | Port |
+| :-- | :-- | :-- |
+| `users-frontend` | The app your users actually touch — chat, calls, admin | `3000` |
+| `backend` | The brain — auth, tenants, chat, groups, billing, cron | `5000` |
+| `meeting` | Dedicated calling microservice — nothing slows down chat | `5001` |
+| `super-admin` | Mission control for the whole platform | `3002` |
+| LiveKit SFU | Routes video/voice for group calls & voice channels | `7880` |
+
+### Tech Stack
 
 ```
 CLIENT LAYER        →  Next.js 15.5+ · React 19 · App Router
@@ -208,6 +254,6 @@ CLOUD & SERVICES     →  Cloudinary (dev) → DigitalOcean Spaces (prod) · Raz
 
 **SAFERICS** — B2B SaaS Enterprise Communication Platform · 2026
 
-*Krish Modh · Aakansha Patidar*
+*Krish Modh · Aakansha Patidar · Suamil Tarkas · Nakshatr*
 
 </div>
