@@ -51,7 +51,7 @@
 
 **Saferics** is a decoupled, multi-tenant B2B SaaS communication platform designed for organizations that need **internal employee collaboration and controlled client communication inside one isolated workspace**.
 
-Each organization operates on its own subdomain (`<tenant>.saferics.local` or `<tenant>.<BASE_DOMAIN>`) with:
+Each organization operates on its own subdomain (`<tenant>.saferics.com`) with:
 
 - **Strict tenant isolation** across REST APIs, Socket.IO rooms, CORS origin validation, PostgreSQL queries, and encrypted media access.
 - **Three first-class roles** (`Head Admin`, `Employee`, `Client`) with distinct portals and permissions rather than bolted-on guest flags.
@@ -64,8 +64,6 @@ Each organization operates on its own subdomain (`<tenant>.saferics.local` or `<
    ├─ White-label branding         ├─ White-label branding         ├─ White-label branding
    └─ Prepaid INR wallet           └─ Prepaid INR wallet           └─ Prepaid INR wallet
 ```
-
-[↑ Back to top](#saferics)
 
 ---
 
@@ -140,9 +138,6 @@ Verified security controls implemented in the codebase:
   - Active `authenticateToken` middleware enforces subscription expiry, wallet minimum balance, and extra-seat overdue gates (`402` responses).
 - **Daily Seat Tracking & Monthly Settlement**: `dailyUsageBilling.service.js` logs daily active seats (`daily_user_usage`), and `billingScheduler.js` runs hourly to process AutoPay renewals, expiry reminders, grace-period sweeps, and 1st-of-month (IST) extra-seat settlements.
 - **Super Admin Portal (`super-admin`, `:3002`)**: Dedicated Next.js control center for platform KPIs, workspace directory, user directory, plan pricing, billing/invoices, withdrawal approvals, coupons, revenue analytics, announcements, and real-time notifications.
-- **Local Recovery Portal (`e2ee-recovery`, `:3005`, gitignored)**: Standalone administrative Next.js app that connects directly to PostgreSQL and Cloudinary using `E2EE_MASTER_KEY` and HMAC-signed session cookies to inspect and decrypt workspace conversations and attachments for authorized recovery.
-
-[↑ Back to top](#saferics)
 
 ---
 
@@ -155,7 +150,6 @@ flowchart TD
     subgraph Clients["Client Applications"]
         UsersFE["users-frontend (Next.js :3000)<br/>Subdomain Workspaces · Chat · Calls · Admin"]
         SuperAdminFE["super-admin (Next.js :3002)<br/>Platform Control Center"]
-        RecoveryFE["e2ee-recovery (Next.js :3005, local-only)<br/>Master-Key Message & Media Recovery"]
     end
 
     subgraph Services["Backend & Media Services"]
@@ -175,8 +169,6 @@ flowchart TD
     UsersFE -->|"REST + Socket.IO + /rtc WSS Proxy"| MeetingAPI
     UsersFE <-->|"WebRTC Media"| LiveKit
     SuperAdminFE -->|"REST + Socket.IO"| MainAPI
-    RecoveryFE -->|"Direct Read-Only SQL"| PG
-    RecoveryFE -->|"Encrypted Blob Fetch"| Cloudinary
 
     MainAPI --> PG
     MeetingAPI --> PG
@@ -199,7 +191,6 @@ flowchart TD
 | **Main Backend** | `backend/` | `5000` | Express `5.2+` / Socket.IO `4.8` | Auth, 2FA, sessions, tenants, chat, groups, encryption, billing, cron, notifications |
 | **Meeting Service** | `meeting/` | `5001` | Express `4.19+` / Socket.IO `4.7` | 1-on-1 WebRTC signaling, LiveKit tokens/moderation, voice channels, `/rtc` proxy |
 | **LiveKit SFU** | `meeting/bin/` | `7880` | LiveKit Server | Selective Forwarding Unit for group video/audio & persistent voice channels |
-| **Recovery Portal** | `e2ee-recovery/` | `3005` | Next.js `16.3+` / React `19` | Local-only admin recovery tool for decrypting workspace messages & attachments |
 
 </details>
 
@@ -229,8 +220,6 @@ sequenceDiagram
 
 </details>
 
-[↑ Back to top](#saferics)
-
 ---
 
 ## Technology Stack
@@ -239,15 +228,13 @@ Verified directly from each service's `package.json` and source imports:
 
 | Layer | Technologies |
 |---|---|
-| **Frontends** | Next.js (`15.5.19` in `users-frontend` & `super-admin`; `16.3.8` in `e2ee-recovery`), React `19.2.7`, CSS Modules + CSS custom properties (`dark`/`light` themes), Axios `1.18.0`, `socket.io-client` `4.8.x`, `livekit-client` `2.24.0` |
+| **Frontends** | Next.js (`15.5.19` in `users-frontend` & `super-admin`), React `19.2.7`, CSS Modules + CSS custom properties (`dark`/`light` themes), Axios `1.18.0`, `socket.io-client` `4.8.x`, `livekit-client` `2.24.0` |
 | **Backend APIs** | Node.js (CommonJS), Express (`5.2.1` in `backend`, `4.19.2` in `meeting`), Socket.IO (`4.8.3` / `4.7.5`), `http-proxy` `1.18.1` |
 | **Real-Time Media** | WebRTC (`RTCPeerConnection`), LiveKit Server (`meeting/bin/livekit-server.exe`) & `livekit-server-sdk` `2.19.3` |
-| **Database** | PostgreSQL `14+` via `pg` (`8.21.0` / `8.11.5` / `8.23.1`), raw parameterized SQL + `116` sequential SQL migrations |
+| **Database** | PostgreSQL `14+` via `pg` (`8.21.0` / `8.11.5`), raw parameterized SQL + `116` sequential SQL migrations |
 | **Security & Auth** | `jsonwebtoken` (`9.0.x`), `bcrypt` `6.0.0`, Node `crypto` (AES-256-GCM), `helmet`, `cors`, `express-rate-limit`, `express-xss-sanitizer`, `hpp`, `express-validator`, `sanitize-html`, `xss` |
 | **Cloud & Integrations** | **Cloudinary** (`cloudinary` `2.10.0`) for media/attachments, **Razorpay** (`razorpay` `2.9.6`) for INR payments, **Resend** (`resend` `6.12.4`) for transactional/OTP emails |
 | **Testing & Tooling** | Node built-in test runner (`node:test` & `node:assert/strict`), ESLint `9` (`eslint-config-next`), `mkcert` local SSL certificates (`ssl/`) |
-
-[↑ Back to top](#saferics)
 
 ---
 
@@ -286,12 +273,8 @@ saferics/
 │       └── shared/                   # API client (auto token refresh), SocketContext, UploadContext, styles
 ├── super-admin/                      # Platform Control Center Next.js app (:3002)
 │   └── src/app/                      # Dashboard, companies, users, plans, billing, withdrawals, analytics
-├── e2ee-recovery/                    # Local-only (gitignored) master-key recovery Next.js app (:3005)
-│   └── src/                          # Direct PG queries, AES-256-GCM decryption, range-streamed media
 └── ssl/                              # Local mkcert certificates (rootCA.pem, localhost+4*.pem)
 ```
-
-[↑ Back to top](#saferics)
 
 ---
 
@@ -410,16 +393,6 @@ cd super-admin && npm run dev
 | `NEXT_PUBLIC_MAX_UPLOAD_SIZE` | `users-frontend` | Max upload bytes (`2147483648`) |
 | `PORT` | `super-admin` | Super Admin port (`3002`) |
 
-#### `e2ee-recovery/.env` *(local-only admin tool)*
-
-| Variable | Required | Purpose & Safe Placeholder |
-|---|:---:|---|
-| `PORT` | No | Recovery portal port (`3005`) |
-| `DATABASE_URL` | Yes | PostgreSQL connection string |
-| `E2EE_MASTER_KEY` | Yes* | Master decryption key (*falls back to `../backend/.env` or `JWT_SECRET` derivation) |
-| `RECOVERY_EMAIL` / `RECOVERY_PASSWORD` / `RECOVERY_SECRET` | Yes | Login credentials for the recovery portal |
-| `RECOVERY_SESSION_TIMEOUT_MINUTES` | No | Cookie session timeout (`15`) |
-
 </details>
 
 <details>
@@ -444,8 +417,6 @@ WebRTC screen sharing, `getUserMedia` on LAN IPs, and tenant subdomain cookies w
    Update `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_SOCKET_URL`, `NEXT_PUBLIC_MEETING_API_URL`, and `NEXT_PUBLIC_MEETING_SOCKET_URL` to use `https://` when running in HTTPS mode. Note that `meeting` proxies `/rtc/*` over port `5001` so LiveKit WebSocket connections work over `wss://` without mixed-content errors.
 
 </details>
-
-[↑ Back to top](#saferics)
 
 ---
 
@@ -482,8 +453,6 @@ WebRTC screen sharing, `getUserMedia` on LAN IPs, and tenant subdomain cookies w
 
 </details>
 
-[↑ Back to top](#saferics)
-
 ---
 
 ## Performance, Caching & Testing
@@ -518,8 +487,6 @@ cd users-frontend && node --test src/modules/meeting/utils/participantPagination
 > [!NOTE]
 > `backend/package.json` still has the default `"test"` placeholder script; run `node --test tests/*.test.js` directly in `backend/`.
 
-[↑ Back to top](#saferics)
-
 ---
 
 ## Roadmap & Planned Infrastructure
@@ -528,8 +495,6 @@ The following infrastructure items are **not yet implemented** in the current co
 
 - **Horizontal Socket.IO Scaling**: Adding a Redis adapter (`@socket.io/redis-adapter`) so `backend` and `meeting` Socket.IO instances can scale across multiple nodes.
 - **External Object Storage Migration**: Optional migration of media storage from Cloudinary to S3-compatible object storage (e.g., DigitalOcean Spaces) for production workloads.
-
-[↑ Back to top](#saferics)
 
 ---
 
@@ -558,5 +523,7 @@ The following infrastructure items are **not yet implemented** in the current co
 **SAFERICS** — Enterprise Workplace Communication Platform
 
 *Built by Krish Modh · Aakansha Patidar*
+
+[↑ Back to top](#saferics)
 
 </div>
