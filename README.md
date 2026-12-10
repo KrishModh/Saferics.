@@ -42,7 +42,10 @@
   - [Local HTTPS & Subdomain Setup](#local-https--subdomain-setup)
 - [API & Real-Time Architecture](#api--real-time-architecture)
 - [Performance, Caching & Testing](#performance-caching--testing)
-- [Roadmap & Planned Infrastructure](#roadmap--planned-infrastructure)
+- [Performance & Scalability Roadmap](#performance--scalability-roadmap)
+  - [Roadmap Status Overview](#roadmap-status-overview)
+  - [Security Hardening Roadmap](#security-hardening-roadmap)
+  - [Infrastructure & Optimization Tracks](#infrastructure--optimization-tracks)
 - [Troubleshooting & FAQ](#troubleshooting--faq)
 
 ---
@@ -126,8 +129,18 @@ Verified security controls implemented in the codebase:
 - **Server-Side Encryption at Rest (`EncryptionService`)**:
   - **Messages & Notification Previews**: Authenticated `AES-256-GCM` with random 12-byte IV (`nonce`), 16-byte `authTag`, and AAD (`v1` / `saferics-notif-v1`).
   - **File Attachments**: Envelope encryption using a per-file random 32-byte Data Encryption Key (`AES-256-GCM`, AAD `saferics-file-v1`) wrapped with the master key (`AES-256-GCM`, AAD `saferics-dek-v1`), streamed via 64 KB chunks.
-- **API Hardening**: `helmet`, subdomain-validated `cors`, `express-xss-sanitizer`, `hpp`, `express-validator`, `express-rate-limit` (including strict IP + email OTP rate limits), and non-blocking `audit_logs` recording.
+- **API Hardening & TLS**: `helmet`, subdomain-validated `cors`, `express-xss-sanitizer`, `hpp`, `express-validator`, `express-rate-limit` (including strict IP + email OTP rate limits), HTTPS/TLS support across services, and non-blocking `audit_logs` recording.
 - **Payment Integrity**: Razorpay order verification using HMAC-SHA256 signatures.
+
+<details>
+<summary><strong>Phase 1 — Authentication Safety (Implemented)</strong></summary>
+
+- **Fail-Closed DB Validation**: `authenticateToken` in `backend` verifies live `users` status (`deleted_at`, `notice_period`, `deleted`, `permanently_deleted`, `pending_approval`, `rejected`) and fails closed (`503` in `backend`, `500` in `meeting`) if authoritative database validation fails during an outage.
+- **Server-Side Session Validation**: When a JWT carries a `sid` claim, `backend` validates `user_sessions` via `SessionService.verifyActiveSession` and `meeting` validates `users` + `user_sessions` in a single PostgreSQL query (`fetchUserWithOptionalSession`).
+- **Targeted Cross-Service Revocation**: Revoking a session emits `pg_notify('session_revoked', ...)`; both `backend` and `meeting` (`startSessionRevocationListener`) emit `session:revoked` and disconnect only sockets in `session:<sid>` rooms without disrupting other active call/meeting participants.
+- **Verified Scope & Limitations**: Session revocation checks apply when `sid` is present on the JWT—legacy tokens without `sid` bypass `user_sessions` revocation checks, and current automated tests (`backend/tests/auth.middleware.test.js`, `meeting/tests/sessionValidation.test.js`) cover unit/mocked behavior rather than live multi-service integration.
+
+</details>
 
 ### 5. Subscription Plans, Wallet & Platform Admin
 
@@ -459,11 +472,16 @@ WebRTC screen sharing, `getUserMedia` on LAN IPs, and tenant subdomain cookies w
 
 ### Implemented Optimizations
 
-- **Backend Media & Cache**:
-  - Encrypted attachments over `8 MB` are chunked on Cloudinary and downloaded with bounded concurrency (`downloadChunksBounded`).
-  - `DecryptedAttachmentCache` provides an in-memory byte-bounded LRU cache (`25` entries max, `64 MB` budget, `16 MB` max item, `5 min` TTL) supporting HTTP `206` Range streaming.
+- **Attachment Memory & Streaming Optimization (`backend`)**:
+  - **Disk-Backed Uploads**: `multer.diskStorage` writes chat attachments (up to `2 GiB`) to `os.tmpdir()/saferics-uploads`, avoiding full-file in-memory Multer buffers on upload.
+  - **Streaming Encryption**: `encryptFileStreamToTemp` stream-encrypts files on disk using `AES-256-GCM` + wrapped DEK with `64 KB` `highWaterMark` streams.
+  - **Bounded Chunk Downloads & Deduplication**: Encrypted attachments over `8 MB` are chunked on Cloudinary and fetched via `downloadChunksBounded` (bounded concurrency, client-abort cancellation) with `inFlightDecrypts` deduplicating concurrent decryptions.
+  - **Bounded Decrypted Cache & Range Validation**: `DecryptedAttachmentCache` enforces a `25`-entry, `64 MB` total (`16 MB` max item, `5 min` TTL) LRU budget, while `parseByteRange` validates HTTP `Range` headers (`206 Partial Content` / `416 Range Not Satisfiable`).
+  - **Temp-File Cleanup**: `safeUnlink` in `finally` blocks cleans up raw and encrypted temp files on success, failure, or client abort.
+  - **Known Limitation**: `viewAttachment` still buffers the full decrypted payload in memory before slicing HTTP `Range` responses (large-file downloads are not yet end-to-end streaming), and `backend/tests/attachmentMemory.test.js` validates local/mocked behavior rather than live Cloudinary integration.
+- **Backend Caches & Performance Baseline**:
   - `superAdminCache` provides a TTL + tag-invalidated in-memory cache (`500` entries max) for Super Admin dashboards and analytics.
-  - Opt-in `AsyncLocalStorage` request/DB/event-loop latency tracking (`ENABLE_PERF_BASELINE=true` → `GET /api/v1/_perf-baseline`).
+  - Opt-in `AsyncLocalStorage` + `monitorEventLoopDelay` instrumentation (`ENABLE_PERF_BASELINE=true` → `GET /api/v1/_perf-baseline`) tracks per-route `p50`/`p95`/`p99` latencies, DB query counts/durations, and slow queries (`>= 50ms`) for local/controlled baselining (not production capacity benchmarks).
 - **Frontend Browser Caching (`users-frontend`)**:
   - **Two-tier Chat Cache**: Bounded in-memory `Map` (`50` conversations) backed by tenant/user-scoped **IndexedDB** (`saferics-chat-cache`) with LRU eviction.
   - **Layered Media Cache**: In-memory `ObjectURL` LRU (`150` images, `30` videos/docs) + **Cache Storage API** (`saferics-media-v2`) with token-free internal cache keys.
@@ -489,12 +507,108 @@ cd users-frontend && node --test src/modules/meeting/utils/participantPagination
 
 ---
 
-## Roadmap & Planned Infrastructure
+## Performance & Scalability Roadmap
 
-The following infrastructure items are **not yet implemented** in the current codebase and represent planned scaling work:
+> [!NOTE]
+> Items marked **Planned** or **Under Evaluation** below are **not yet implemented** in the current codebase. Technologies such as Redis, BullMQ, Nginx, Docker, Kubernetes, Prometheus, and Grafana are evaluated candidates rather than active dependencies.
 
-- **Horizontal Socket.IO Scaling**: Adding a Redis adapter (`@socket.io/redis-adapter`) so `backend` and `meeting` Socket.IO instances can scale across multiple nodes.
-- **External Object Storage Migration**: Optional migration of media storage from Cloudinary to S3-compatible object storage (e.g., DigitalOcean Spaces) for production workloads.
+### Roadmap Status Overview
+
+| Area | Current Status | Next Objective |
+|---|---|---|
+| **Authentication Safety** | Implemented (Unit-Tested; `sid`-scoped) | Retire legacy `sid`-less tokens & add live integration tests |
+| **Attachment Memory** | Implemented (Unit-Tested; buffered decrypt) | True streaming decryption & live Cloudinary integration validation |
+| **Performance Baseline** | Implemented (Opt-in `_perf-baseline`) | Controlled load testing & remove request duplication |
+| **Frontend & Dashboard Loading** | Partially Implemented (IndexedDB / Cache API) | Critical-first loading, request deduplication & list virtualization |
+| **Backend API & Auth Queries** | Planned | Consolidate repeated `authenticateToken` DB reads & trim payloads |
+| **PostgreSQL Optimization** | Planned | Composite/partial index evaluation, keyset pagination & N+1 reduction |
+| **Redis & Distributed Caching** | Under Evaluation (Not Implemented) | Tenant-isolated metadata caching, rate limiting & Socket.IO adapter |
+| **Background Job Processing** | Partially Implemented (Hourly `setInterval`) | Durable retryable queue (e.g., BullMQ candidate) for emails & fan-out |
+| **Load Balancing & Scaling** | Planned (Single-Instance Today) | Multi-instance readiness, WebSocket routing & graceful shutdown |
+| **Observability & Monitoring** | Partially Implemented (Local Baseline) | Centralized metrics, error tracking & regression benchmarks |
+
+### Security Hardening Roadmap
+
+- **Session & Token Hardening**: Retire or migrate legacy JWTs lacking a `sid` claim so all requests undergo `user_sessions` revocation checks; add end-to-end integration tests for cross-service revocation across `backend` and `meeting`.
+- **Auth Query Consolidation**: Reduce per-request database round-trips in `authenticateToken` (currently multiple sequential queries across `users`, `user_sessions`, `companies`, `subscriptions`, `gracePeriod`, and `dailyUsage`) without weakening live revocation or tenant-status checks.
+- **Cache & Multi-Instance Security**: Enforce strict tenant-isolated cache keys, authorization-aware caching, and fail-safe degradation during database or future cache outages.
+- **Operational & Media Security**: Harden large-file delivery against resource exhaustion, secure background task execution, expand `audit_logs` coverage, and formalize dependency, configuration, and encryption architecture reviews.
+
+### Infrastructure & Optimization Tracks
+
+<details>
+<summary><strong>A. Frontend Performance Optimization (<code>users-frontend</code> & <code>super-admin</code>)</strong></summary>
+
+- **Dashboard & Route Loading**: Eliminate unnecessary sequential API calls on dashboard initialization, deduplicate repeated requests, prioritize critical-first data loading, and defer nonessential fetches.
+- **Rendering & State**: Split heavy React contexts to reduce unnecessary re-renders, apply route/component lazy loading and code splitting, and virtualize long chat message lists.
+- **Media & Caching**: Improve image/video lazy loading and refine browser cache invalidation on top of the existing `saferics-chat-cache` and `saferics-media-v2` layers.
+
+</details>
+
+<details>
+<summary><strong>B. Backend API Optimization (<code>backend</code> & <code>meeting</code>)</strong></summary>
+
+- **Middleware & Auth Path**: Consolidate safe database reads in `authenticateToken` and optimize middleware execution on high-frequency chat and presence routes.
+- **Payloads & Concurrency**: Trim oversized API response payloads, deduplicate concurrent identical reads, bound external API calls, batch notification processing, and reduce nonessential synchronous writes (e.g., `recordDailyActiveUsage` / `last_activity_at`).
+- **Latency Tracking**: Monitor per-route latency and error rates continuously.
+
+</details>
+
+<details>
+<summary><strong>C. PostgreSQL Performance</strong></summary>
+
+- **Indexing & Queries**: Evaluate composite and partial indexes on high-traffic chat, message, notification, and session tables (not yet created); eliminate N+1 query patterns.
+- **Pagination & Fan-Out**: Adopt keyset pagination for message history and chat list retrieval, optimize group message fan-out and subscription/wallet queries, and enable slow-query analysis alongside safe transactional boundaries.
+
+</details>
+
+<details>
+<summary><strong>D. Redis & Distributed Caching <em>(Planned / Under Evaluation)</em></strong></summary>
+
+- **Candidate Use Cases**: Workspace, safe profile, and subscription metadata caching; notification unread-count caching; selected dashboard response caching; distributed rate limiting; ephemeral presence sync; `@socket.io/redis-adapter`; and session cache acceleration backed by authoritative revocation checks.
+- **Design Requirements**: Strict tenant-isolated cache keys, explicit TTLs and invalidation hooks, security-aware fallback when Redis is unavailable, and memory/eviction monitoring.
+
+</details>
+
+<details>
+<summary><strong>E. Background Job Processing <em>(Planned)</em></strong></summary>
+
+- **Async Offloading**: Move noncritical email delivery (Resend), notification fan-out, and scheduled cleanup operations out of request paths into durable, idempotent, retryable background jobs.
+- **Queue Evaluation**: Evaluate durable queue systems (such as **BullMQ** as a candidate) with dead-letter handling, queue monitoring, and multi-instance scheduler coordination to replace single-process `setInterval` loops (`billingScheduler.js`).
+
+</details>
+
+<details>
+<summary><strong>F. Load Balancing & Horizontal Scaling <em>(Planned)</em></strong></summary>
+
+- **Multi-Instance Readiness**: Prepare `backend` and `meeting` for horizontal scaling behind a WebSocket-aware reverse proxy/load balancer with shared Socket.IO coordination, distributed rate limiting, and shared session revocation.
+- **Lifecycle & Pools**: Implement graceful shutdown, connection draining, health/readiness probes, scaled PostgreSQL connection pooling, and leader-elected/distributed cron scheduling.
+
+</details>
+
+<details>
+<summary><strong>G. Real-Time Communication Optimization</strong></summary>
+
+- **Socket.IO Efficiency**: Reduce redundant presence broadcasts, optimize listener lifecycles, prevent duplicate socket connections, and stabilize reconnection/participant sync under high concurrency.
+- **Media Separation**: Keep application signaling (`backend` `:5000` & `meeting` `:5001`) decoupled from LiveKit SFU media routing (`:7880`), optimizing active-speaker and voice-channel state updates.
+
+</details>
+
+<details>
+<summary><strong>H. Media & Storage Optimization</strong></summary>
+
+- **True Streaming Decryption**: Evolve `viewAttachment` beyond full-buffer decryption so large encrypted downloads and HTTP `Range` requests stream end-to-end with minimal RAM.
+- **Delivery & Cleanup**: Evaluate CDN/object-storage options (e.g., S3-compatible storage), enforce upload/download concurrency limits, ensure reliable temp-file cleanup, and add live Cloudinary integration tests.
+
+</details>
+
+<details>
+<summary><strong>I. Observability & Monitoring</strong></summary>
+
+- **Metrics & Tracing**: Expand beyond the local opt-in `_perf-baseline` (`p50`/`p95`/`p99` route latency, DB query stats, `monitorEventLoopDelay`) to track CPU/RAM, WebSocket connection counts, cache hit/miss ratios, error rates, and request tracing.
+- **Verification**: Run controlled load tests and regression benchmarks in staging/production-like environments before scaling rollouts.
+
+</details>
 
 ---
 
@@ -522,7 +636,7 @@ The following infrastructure items are **not yet implemented** in the current co
 
 **SAFERICS** — Enterprise Workplace Communication Platform
 
-*Built by Krish Modh · Aakansha Patidar*
+*Built by Krish Modh*
 
 [↑ Back to top](#saferics)
 
