@@ -1,259 +1,167 @@
 <div align="center">
 
-# 🛡️ SAFERICS
+<img src="PASTE_LOGO_IMAGE_LINK_HERE" alt="Saferics Logo" width="120" />
 
-### Connect. Collaborate. Stay Secure.
+# SAFERICS
 
-**Enterprise workplace communication — isolated per organization, white-labeled, and priced for India.**
+### One Workspace. Every Conversation. Completely Yours.
 
-![Next.js](https://img.shields.io/badge/Next.js-15.5-000000?style=for-the-badge&logo=next.js)
-![React](https://img.shields.io/badge/React-19-149ECA?style=for-the-badge&logo=react)
-![Express](https://img.shields.io/badge/Express-5.2-303030?style=for-the-badge&logo=express)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14+-336791?style=for-the-badge&logo=postgresql&logoColor=white)
-![Socket.IO](https://img.shields.io/badge/Socket.IO-4.8-010101?style=for-the-badge&logo=socket.io)
-![Status](https://img.shields.io/badge/Status-Production%20Ready*-success?style=for-the-badge)
+**A white-labeled, all-in-one communication platform built for businesses that are tired of paying for five different tools to do one job.**
 
-**B2B SaaS · Enterprise Platform · 2026**
+[![Watch Demo](https://img.shields.io/badge/▶_Watch_Full_Demo-YouTube-red?style=for-the-badge)](PASTE_YOUTUBE_LINK_HERE)
+[![Give Feedback](https://img.shields.io/badge/💬_Give_Feedback-Google_Form-blue?style=for-the-badge)](PASTE_GOOGLE_FORM_LINK_HERE)
 
 </div>
 
 ---
 
-## 🔥 The Problem
+## The Problem
 
-Organizations today run on a **fragmented, costly, and insecure** communication stack:
+Walk into almost any growing business today and you'll find the same mess:
 
-| | |
-|---|---|
-| 🧩 **Fragmented Workflows** | No unified, controlled communication across employees *and* clients — disjointed experiences, data silos |
-| 💸 **Rigid Pricing** | Per-seat subscriptions = unpredictable costs, no flexible India-friendly billing |
-| ⚙️ **Operational Overhead** | Building an internal comms stack in-house is way past what most SMBs can afford to engineer |
-| 🔓 **Data Boundary Risks** | No tenant isolation → organizational boundaries blur, sensitive conversations get exposed |
+- **Slack** for internal chat
+- **Zoom** for meetings
+- **Teams** for calling
+- **WhatsApp Business** for talking to clients
+- **Google Drive** for files
 
----
+Five tools. Five subscriptions. Five logins. Five places where your company's data lives — none of them actually built *for* your business, none of them carrying your brand, and all of them charging you every month whether you use them or not.
 
-## 💡 The Saferics Solution
+For a small team, this easily crosses **₹29,000/month**. For a business that wants to build something similar in-house? You're looking at **₹2+ lakh/month** in developers, servers, and security — just to get the basics working.
 
-**A dedicated workspace for every organization — on its own subdomain, with isolated data, users, conversations, and billing.**
-
-```
-🏢 acme.saferics.io            🏢 globex.saferics.io            🏢 initech.saferics.io
-   isolated data                  isolated data                    isolated data
-   own branding (white-label)      own branding (white-label)        own branding (white-label)
-   own wallet & billing             own wallet & billing               own wallet & billing
-              └──────────── one platform, zero cross-tenant leaks ─────────────┘
-```
+There was no middle ground. So I built one.
 
 ---
 
-## 🥇 Why Saferics — the real USP
+## What Saferics Actually Is
 
-### 1️⃣ Three distinct roles, properly separated — not a bolt-on permission flag
+Saferics is a **single, private, white-labeled workspace** for your entire business — chat, calling, meetings, voice channels, and file sharing — all living on **your own branded subdomain**, under **your own identity**, with none of the tool-hopping.
 
-Most tools treat "guest" access as an afterthought. Saferics is **built around three separate sides from day one**:
+No "yet another chat app." A **complete communication layer** a business can actually run on.
 
-| | 👑 Head Admin | 👤 Employee | 🧑‍💼 Client |
+<div align="center">
+<br/>
+
+<img src="PASTE_IMAGE_1_LINK_HERE" alt="Saferics Chat and Channels" width="800" />
+
+<br/><br/>
+
+<img src="PASTE_IMAGE_2_LINK_HERE" alt="Saferics Voice Channels" width="800" />
+
+<br/><br/>
+
+<img src="PASTE_IMAGE_3_LINK_HERE" alt="Saferics Group Video Meeting with Screen Share" width="800" />
+
+<br/><br/>
+
+<img src="PASTE_IMAGE_4_LINK_HERE" alt="Saferics Workspace Billing and Settings" width="800" />
+
+<br/>
+</div>
+
+---
+
+## Why Saferics Is Different
+
+Most tools in this space are built for *one* kind of user. Saferics is built around a simple truth: **a business talks to two different worlds — its own people, and its clients — and those two worlds should never share the same space, but should still live on the same platform.**
+
+That's why Saferics is built around **three distinct roles**, not one generic "user" with a few toggles switched on or off:
+
+| | **Head Admin** | **Employee** | **Client** |
 |---|:---:|:---:|:---:|
-| **Access level** | Full access | Internal | Restricted |
-| Workspace settings & branding | ✅ | ❌ | ❌ |
-| Seat & user management | ✅ | ❌ | ❌ |
-| Wallet & billing control | ✅ | ❌ | ❌ |
-| Account lifecycle & deletion | ✅ | ❌ | ❌ |
-| All channels & conversations | ✅ | Permitted channels | Assigned channels only |
-| Direct messaging & group chat | ✅ | ✅ | Controlled permissions only |
-| File sharing & media access | ✅ | ✅ | ✅ (allowed scope) |
-| Employee directory visibility | ✅ | ✅ | ❌ |
+| Runs the workspace, billing & branding | ✅ | ❌ | ❌ |
+| Full internal chat, calls & voice channels | ✅ | ✅ | Limited, controlled |
+| Can see the entire company directory | ✅ | ✅ | ❌ (only who they're permitted to talk to) |
+| Manages wallet, plans & seats | ✅ | ❌ | ❌ |
 
-Employees collaborate internally. Clients get a controlled, restricted window into exactly what they're allowed to see — **in the same workspace, with zero mixing.**
-
-### 2️⃣ True white-label, per workspace
-
-Every tenant gets its own **branding, logo, and name** reflected across the whole app and emails — so it feels like *their* product, not a shared SaaS skin. This is table stakes nobody else below gives you at this price:
-
-| | Slack | MS Teams | Intercom | Zoho Cliq | Chatwoot | **Saferics** |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| Isolated Workspaces | ✗ | ✗ | ✗ | ± | ✗ | **✓** |
-| Employee / Client Roles | ✗ | ✗ | ± | ✗ | ✗ | **✓** |
-| White-Label | ✗ | ✗ | ✗ | ± | ✓ | **✓** |
-| Voice, Video & Persistent Voice Channels | ✓ | ✓ | ✗ | ± | ✗ | **✓** |
-| Prepaid INR Billing | ✗ | ✗ | ✗ | ✗ | ✗ | **✓** |
-
-### 3️⃣ Cheap, predictable, 100% prepaid — built for India
-
-No surprise invoices. **Pay first, use instantly.** 10 seats included in every plan, extra seats billed per day at a fraction of what competitors charge per seat/month.
+A client logging in sees **only what they're supposed to see** — the people they're allowed to talk to, nothing more. No accidental access to internal channels, no browsing the company directory, no confusion about who's "inside" and who's "outside." This isn't a permission checkbox bolted on later — it's how the entire platform is built from the ground up.
 
 ---
 
-## 💰 Subscription Plans *(all prices in INR, excl. GST)*
+## Everything Inside One Workspace
 
-| | STARTER | GROWTH ★ Popular | BUSINESS | ANNUAL |
-|---|:---:|:---:|:---:|:---:|
-| **Price** | ₹2,999/mo | ₹8,899/3-mo (~₹2,966/mo) | ₹17,699/6-mo (~₹2,949/mo) | ₹33,999/yr (~₹2,833/mo) |
-| Seats included | 10 | 10 | 10 | 10 |
-| Chat + channels | ✅ | ✅ | ✅ | ✅ |
-| Voice + video + persistent voice channels | ✅ | ✅ | ✅ | ✅ |
-| Screen sharing | ✅ | ✅ | ✅ | ✅ |
-| File sharing | ✅ | ✅ | ✅ | ✅ |
-| Employee + Client roles | ✅ | ✅ | ✅ | ✅ |
-| Extra seat cost | ₹300/seat/mo (₹10/day) | ₹888/3-mo cycle (₹9.9/day) | ₹1,749/6-mo cycle (₹9.7/day) | ₹3,429/yr (₹9.4/day) |
+**💬 Messaging that feels complete, not basic**
+Real-time 1-on-1 and group chats, custom chat tabs, replies, message forwarding, pinned messages, emoji reactions, read receipts, and editable/deletable messages with sensible time windows — not a stripped-down chat box.
 
-*Extra seats charged for remaining days in the cycle at the daily rate, then auto-folded into the base plan from next renewal. Removed seats free up instantly — no refunds mid-cycle.*
+**📞 Calling that doesn't feel like an afterthought**
+Direct 1-on-1 voice & video calls with screen sharing, smooth reconnection handling, and instant call-type switching — built to actually hold up on real-world networks, not just a demo.
 
----
+**🧑‍🤝‍🧑 Group meetings that scale**
+Multi-participant meetings with waiting rooms, host/co-host controls, meeting locks, mute-all, screen-share controls, live reactions, raised hands, and in-meeting chat — everything a real team meeting needs.
 
-## 🔄 Prepaid Wallet Flow
+**🔊 Persistent voice channels**
+Always-open, drop-in-anytime voice spaces for teams — no scheduling, no links to share, just walk in and talk. The kind of "always there" presence most business tools never bothered to build.
 
-```
-Add Funds (Razorpay) → Activate Plan → 10 Seats Included → Daily Usage Tracked
-→ Monthly Settlement (1st of month) → 3-Day Grace Period on low balance
-```
+**📁 Secure file & media sharing**
+Attachments up to 2GB, encrypted at rest, with smooth streaming playback for video and audio — not just a bare upload button.
 
-**Revenue model:** Subscription (monthly/quarterly/semi-annual/annual) + Extra Seats (daily billing beyond base 10) + White-Label (custom branding for enterprise tenants).
+**🎨 Fully white-labeled**
+Your logo, your workspace name, your branded emails, your own subdomain. Employees and clients experience *your* company — Saferics stays invisible in the background.
+
+**💳 Transparent, prepaid billing**
+No surprise invoices. No post-usage shocks. Pay first, use instantly — with real-time wallet tracking and daily seat usage visibility.
 
 ---
 
-## ✨ Core Features — all live
+## Built on Real Research, Not Guesswork
 
-<table>
-<tr>
-<td width="50%" valign="top">
+Every major decision behind Saferics was backed by actual work, not assumptions:
 
-### 🏢 Tenant & Workspace
-- Dynamic subdomain routing & validation
-- White-label branding, tenant-scoped operations
-- Account lifecycle controls (notice → restore → delete)
-
-### 💬 Messaging
-- Real-time 1-on-1 & group chat
-- Replies, forwarding, pinning, editing, deletion
-- Message receipts, presence & typing indicators
-- Role-based access (Head Admin / Employee / Client)
-
-</td>
-<td width="50%" valign="top">
-
-### 📞 Calling & Voice Channels
-- 1-on-1 WebRTC voice & video calls
-- Group meetings via LiveKit SFU with screen sharing
-- Discord-style persistent voice channels with host moderation
-
-### 💳 SaaS Billing & Media
-- Prepaid INR wallet & Razorpay top-ups
-- 10 included seats, daily extra-seat tracking, monthly settlement
-- Signed direct uploads — images, video, audio, PDF (up to 2 GiB)
-
-</td>
-</tr>
-</table>
+- **Pricing** was modeled against real competitor costs and in-house build costs, broken down to per-seat economics — not picked arbitrarily.
+- **Legal compliance** was built around Indian data and privacy law — IT Act Section 79 (Safe Harbor), Section 69 encryption obligations, and the DPDP Act.
+- **Security** was engineered properly, not checkbox-added: AES-256-GCM encryption at rest for messages and files, strict tenant isolation at the database and network level, JWT + session-based authentication with remote device logout, rate limiting, and HMAC-verified payments.
+- **Scalability** was designed in from day one — the same platform works for a 10-person startup and is architected to hold up for a much larger team.
 
 ---
 
-## 🏗️ System Architecture
+## How Saferics Compares
 
-Saferics isn't one monolith — it's **4 decoupled services** working together, so calling never slows down chat and billing never touches your media pipeline.
+| | **Saferics** | **Slack** | **Zoom** | **Microsoft Teams** | **WhatsApp Business** |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Chat + Calling + Meetings + Voice Channels — all-in-one | ✅ | ❌ (chat only, calling is add-on) | ❌ (calling only) | Partial | ❌ (chat only) |
+| Dedicated, isolated workspace per business (own subdomain) | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Full white-labeling (your brand, not theirs) | ✅ | ❌ | ❌ | ❌ | ❌ |
+| True 3-role separation (Admin / Employee / Client) | ✅ | ❌ | ❌ | Partial | ❌ |
+| Persistent, always-open voice channels | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Built specifically for Indian SMB pricing & compliance | ✅ | ❌ | ❌ | ❌ | Partial |
+| Prepaid, transparent billing with no surprise charges | ✅ | ❌ | ❌ | ❌ | N/A |
 
-```mermaid
-flowchart TD
-    subgraph Frontends["🖥️ Frontend"]
-        UsersFE["users-frontend (Next.js :3000)<br/>Chat · Calls · Voice Channels · Admin"]
-        SuperAdminFE["super-admin (Next.js :3002)<br/>Platform Control Center"]
-    end
-
-    subgraph Backends["⚙️ Backend Services"]
-        MainAPI["backend (Express :5000)<br/>Auth · Tenants · Chat · Billing · Cron · Socket.IO"]
-        MeetingAPI["meeting (Express :5001)<br/>WebRTC Signaling · Call History · Voice Channels"]
-        LiveKit["LiveKit SFU (:7880)<br/>Group Media & Voice Routing"]
-    end
-
-    subgraph External["☁️ Data & External Services"]
-        PG[(PostgreSQL)]
-        Cloudinary[(Cloudinary)]
-        Razorpay[(Razorpay)]
-        Resend[(Resend Email)]
-    end
-
-    UsersFE -->|REST + WebSockets| MainAPI
-    UsersFE -->|REST + WebSockets| MeetingAPI
-    UsersFE <-->|WebRTC Media| LiveKit
-    SuperAdminFE -->|REST| MainAPI
-
-    MainAPI --> PG
-    MeetingAPI --> PG
-    MeetingAPI -->|Room & Token API| LiveKit
-
-    MainAPI -->|Signed Uploads| Cloudinary
-    MainAPI -->|Orders & HMAC Verify| Razorpay
-    MainAPI -->|OTP & Billing Emails| Resend
-```
-
-| Service | What it does | Port |
-| :-- | :-- | :-- |
-| `users-frontend` | The app your users actually touch — chat, calls, admin | `3000` |
-| `backend` | The brain — auth, tenants, chat, groups, billing, cron | `5000` |
-| `meeting` | Dedicated calling microservice — nothing slows down chat | `5001` |
-| `super-admin` | Mission control for the whole platform | `3002` |
-| LiveKit SFU | Routes video/voice for group calls & voice channels | `7880` |
-
-### Tech Stack
-
-```
-CLIENT LAYER        →  Next.js 15.5+ · React 19 · App Router
-APPLICATION LAYER    →  Node.js · Express 5.2+ · REST API
-REAL-TIME LAYER      →  Socket.IO v4.8.3 · Presence · Typing
-CALLING LAYER        →  LiveKit SFU · WebRTC
-DATA LAYER           →  PostgreSQL 14+ · 100+ SQL migrations
-SECURITY             →  Helmet · JWT · bcrypt · XSS sanitization · HPP
-CLOUD & SERVICES     →  Cloudinary (dev) → DigitalOcean Spaces (prod) · Razorpay · Resend
-```
+The honest truth: the big players are excellent at *one* thing each. Saferics exists for the business that doesn't want to pay for five "excellent at one thing" tools when one well-built platform can cover all of it.
 
 ---
 
-## 🔐 Privacy & Data Security
+## Where It Stands Today
 
-| | |
-|---|---|
-| **Tenant Isolation** | Each company has a separate workspace — data fully scoped and isolated |
-| **Secure Authentication** | Email verification via 6-digit OTP + JWT-based auth |
-| **Protected Payments** | Razorpay transactions verified using HMAC-SHA256 signatures |
-| **Secure File Handling** | Signed direct uploads to cloud storage — no server-side exposure |
-| **Role-Based Access** | Users only access authorized features & data per their role |
-| **Security Middleware** | CORS, Helmet, XSS/HPP protection, bcrypt hashing, rate limiting |
+Saferics is **not live in production yet** — intentionally. A few things are still being polished before a public launch. But the full working platform is complete and functional end-to-end.
 
----
+I recorded a complete walkthrough covering the architecture, all three roles in action, calling and voice channels, and the admin/billing experience.
 
-## 📊 Build Status — almost everything is done
+<div align="center">
 
-**✅ Implemented & working**
-- Multi-tenant subdomain isolation & white-label branding
-- Email/password + OTP authentication, JWT sessions
-- 1-on-1 & group messaging with full role separation (Head Admin / Employee / Client)
-- Message receipts, presence & typing indicators
-- 1-on-1 calls, group meetings (LiveKit SFU), persistent voice channels, screen sharing
-- Signed media uploads up to 2 GiB
-- Prepaid wallet, Razorpay integration, AutoPay, monthly settlement
-- Account lifecycle controls
+### [▶ Watch the Full Demo on YouTube](PASTE_YOUTUBE_LINK_HERE)
 
-**🔧 Left before production push**
-- **Horizontal scaling** — Redis-based Socket.IO clustering for multi-instance deployment (the one real gap before go-live)
-- Final polish & minor bug fixes across edge cases
-
-> Core product is feature-complete end-to-end. Scaling infra is the last mile — everything else is shipped.
+</div>
 
 ---
 
-## ✅ Conclusion
+## Your Feedback Means a Lot
 
-- **Secure & Isolated** — tenant-aware routing, JWT auth, subdomain-isolated CORS, signed uploads enforce organizational boundaries at every layer
-- **Feature-Complete** — chat, calling, voice channels, roles, and billing are all live and working
-- **India-Ready SaaS** — INR prepaid billing, Razorpay, low-cost shared infra designed for Indian SMBs
-- **One Step from Production** — scaling (Redis Socket.IO clustering) is the only item left on the list
+This is a solo-built project, and honest feedback — good or bad — is genuinely the most valuable thing you can give me right now.
+
+<div align="center">
+
+### [💬 Share Your Thoughts — 2 Minute Form](PASTE_GOOGLE_FORM_LINK_HERE)
+
+</div>
 
 ---
 
 <div align="center">
 
-**SAFERICS** — B2B SaaS Enterprise Communication Platform · 2026
+**SAFERICS** — One Workspace. Every Conversation. Completely Yours.
 
-*Krish Modh · Aakansha Patidar*
+Designed & Developed by **Krish Modh**
+
+[GitHub](https://github.com/KrishModh) · [Portfolio](https://krishmodh.site)
 
 </div>
