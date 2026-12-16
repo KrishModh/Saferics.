@@ -42,19 +42,19 @@ No "yet another chat app." A **complete communication layer** a business can act
 <div align="center">
 <br/>
 
-<img src="PASTE_IMAGE_1_LINK_HERE" alt="Saferics Chat and Channels" width="800" />
+<img src="https://github.com/user-attachments/assets/ca3f9816-9ea2-4f6c-9fc2-d68d8c4f3bb0" alt="Saferics Chat and Channels" width="800" />
 
 <br/><br/>
 
-<img src="PASTE_IMAGE_2_LINK_HERE" alt="Saferics Voice Channels" width="800" />
+<img src="https://github.com/user-attachments/assets/816849e1-cce4-467a-b636-0f72ec90cfa4" alt="Saferics Voice Channels" width="800" />
 
 <br/><br/>
 
-<img src="PASTE_IMAGE_3_LINK_HERE" alt="Saferics Group Video Meeting with Screen Share" width="800" />
+<img src="https://github.com/user-attachments/assets/3b5f79ee-932a-483d-a3fc-44634dc0cfd6" alt="Saferics Group Video Meeting with Screen Share" width="800" />
 
 <br/><br/>
 
-<img src="PASTE_IMAGE_4_LINK_HERE" alt="Saferics Workspace Billing and Settings" width="800" />
+<img src="https://github.com/user-attachments/assets/c7c1f78e-1d64-4cb2-a1ca-8198d1cb8012" alt="Saferics Workspace Billing and Settings" width="800" />
 
 <br/>
 </div>
