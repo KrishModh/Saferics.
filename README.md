@@ -42,7 +42,7 @@ No "yet another chat app." A **complete communication layer** a business can act
 <div align="center">
 <br/>
 
-<img src="PASTE_IMAGE_1_LINK_HERE" alt="Saferics Chat and Channels" width="800" />
+<img src="<img width="1672" height="941" alt="Amblora Technology Workspace Chat" src="https://github.com/user-attachments/assets/cd88de8d-f460-46cf-91d5-92cae90af23a" />" alt="Saferics Chat and Channels" width="800" />
 
 <br/><br/>
 
