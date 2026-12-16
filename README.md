@@ -1,6 +1,6 @@
 <div align="center">
  
-<img src="https://github.com/user-attachments/assets/e0f277d3-5759-4e09-8aca-ad98195fb212" alt="Saferics Logo" width="120" />
+<img width="1536" height="1024" alt="Saferics-logo" src="https://github.com/user-attachments/assets/1886239f-0de3-40ef-a914-e1d92b7db61f" width="120"/>
  
 # SAFERICS
  
