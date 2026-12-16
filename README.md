@@ -8,8 +8,8 @@
 
 **A white-labeled, all-in-one communication platform built for businesses that are tired of paying for five different tools to do one job.**
 
-[![Watch Demo](https://img.shields.io/badge/▶_Watch_Full_Demo-YouTube-red?style=for-the-badge)](PASTE_YOUTUBE_LINK_HERE)
-[![Give Feedback](https://img.shields.io/badge/💬_Give_Feedback-Google_Form-blue?style=for-the-badge)](PASTE_GOOGLE_FORM_LINK_HERE)
+[![Watch Demo](https://img.shields.io/badge/▶_Watch_Full_Demo-YouTube-red?style=for-the-badge)](https://youtu.be/hmYV72MvIY4)
+[![Give Feedback](https://img.shields.io/badge/💬_Give_Feedback-Google_Form-blue?style=for-the-badge)](https://docs.google.com/forms/d/e/1FAIpQLSe5RkhNPTBhktIZDgZpzo4pqjDwRoi7REYKdAvgBKjI6oLH_A/viewform?usp=header)
 
 </div>
 
@@ -138,7 +138,7 @@ I recorded a complete walkthrough covering the architecture, all three roles in 
 
 <div align="center">
 
-### [▶ Watch the Full Demo on YouTube](PASTE_YOUTUBE_LINK_HERE)
+### [▶ Watch the Full Demo on YouTube](https://youtu.be/hmYV72MvIY4)
 
 </div>
 
@@ -150,7 +150,7 @@ This is a solo-built project, and honest feedback — good or bad — is genuine
 
 <div align="center">
 
-### [💬 Share Your Thoughts — 2 Minute Form](PASTE_GOOGLE_FORM_LINK_HERE)
+### [💬 Share Your Thoughts — 2 Minute Form](https://docs.google.com/forms/d/e/1FAIpQLSe5RkhNPTBhktIZDgZpzo4pqjDwRoi7REYKdAvgBKjI6oLH_A/viewform?usp=header)
 
 </div>
 
@@ -162,6 +162,6 @@ This is a solo-built project, and honest feedback — good or bad — is genuine
 
 Designed & Developed by **Krish Modh**
 
-[GitHub](https://github.com/KrishModh) · [Portfolio](https://krishmodh.site)
+[GitHub](https://github.com/KrishModh) · [Portfolio](https://krishmodh.vercel.app)
 
 </div>
